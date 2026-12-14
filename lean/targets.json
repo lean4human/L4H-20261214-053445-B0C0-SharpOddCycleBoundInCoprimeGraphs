@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "879c4b9afed46dea201cd8440ade0436654ecb5b1a494f598eea20d32998a309",
-      "source": {
-        "revision": "06859d726e07fcf5a859bbd16b558565b7921bec",
-        "path": "README.md",
-        "sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce",
-        "authors": [
-          "Paul Erdős",
-          "Gábor N. Sárközy"
-        ],
-        "locator": "Printed page 2, Section 1.2, Theorem 1 and the paragraph immediately following it.",
-        "prior_credit": "Erdős initiated the question about cycles in coprime graphs. Paul Erdős and Gábor N. Sárközy proved a uniform odd-cycle guarantee with a positive constant and posed the one-sixth endpoint in their 1997 paper, with a construction showing that larger constants fail. Donald Della Pietra proved the endpoint for all sufficiently large n in Theorem 1.1 of his July 2026 preprint."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a positive integer cutoff $n_0$ such that, for every integer $n\\ge n_0$ and every set $A$ satisfying the assumptions below, the coprime graph $G(A)$ contains a simple cycle with $2\\ell+1$ vertices for each positive integer $\\ell$ with $\\ell\\le n/6$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与萨尔科齐的互素图奇圈最佳长度保证问题",
           "value": "将定理 1 后提出的候选常数固定下来，明确统一的起始规模、严格的集合大小门槛以及必须出现的全部奇圈长度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 恰到起点和 6ℓ = n 时仍适用。ℓ = 1 要求三角形，n < 6 时没有合格长度。大小等于门槛的集合不触发结论。",
+        "correspondence": {
+          "conclusion": "对每个满足 1 ≤ ℓ 且 6ℓ ≤ n 的自然数 ℓ，可以选出一个有 2ℓ+1 个顶点的简单圈。见证可随 n、A 和 ℓ 改变。",
+          "correspondence": "自然数除法给出三个向下取整项，乘六把实数上界等价改写为自然数不等式。Fin 上的加一按圈长取模，单射保证循环上每个顶点互异。",
+          "definitions": "印本第 1 页 §1.1 把 G(A) 定义为由 A 诱导的互素图，把 C_k 定义为 k 个顶点的圈。冻结目标用来自 A 的 k 个互异顶点和相邻位置的互素条件表达其子图存在性。",
+          "hypotheses": "一个正整数起点在所有量词之前。每个达到起点的自然数 n、每个包含在一至 n 的有限集合 A 都受条件约束，且 A 的大小严格超过二或三的倍数总数。",
+          "reviewer": "site-review-F7MNAnZyOuX-MUYKZSAE4_1Ukxxyad5ouvQyA723SkQ",
+          "scope": "证明 P 回答端点可达，结合原文构造得最优常数为六分之一。证明 ¬P 表示无统一起点，端点不能达到，仍容许相同的上确界。E883 目录的全规模版本和完全三部图问题另有量词。",
+          "source_statement": "1997 年期刊版印本第 2 页 §1.2 定理 1 证明某个正的常数有效，后接原句 “It would be interesting to determine here the best possible value of the constant c. Perhaps it is c = 1/6.” 本题固定作者提出的六分之一可达性。"
+        },
+        "dependencies": "原文印本第 1–2 页提供互素图、圈、门槛和端点问题。Lean 目标导入 Mathlib 使用自然数运算、Finset、Fin 与 Nat.Coprime。预印本及其 Lean 声明提供独立的既有解答出处。",
+        "domains": "正整数 n 与 ℓ 在 Lean 中用自然数和下界刻画。Finset 没有重数，闭区间 Icc 1 n 与题面中的正整数集合一致。",
+        "evidence": {
+          "audit_sha256": "7b2b0501fe589722c687e5cd4863808b96fc7ecb4d7beb319ca5149ac84c9045",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e071b1640744d9aa08da6a1d577da6d8016e8dbd4d603a4bb4dadd3d114aad9a"
+        },
+        "nonvacuity": "n = 6m 且 m ≥ 1 时，全集有 6m 个元素并超过门槛 4m，合格 ℓ 包含 1 至 m。存在任意大的此类 n，且任一 ℓ 都有合法顶点类型。",
+        "preparer": "site-publication-06859d726e07fcf5a859bbd16b558565b7921bec",
+        "reviewer": "site-review-F7MNAnZyOuX-MUYKZSAE4_1Ukxxyad5ouvQyA723SkQ",
+        "source_sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce",
+        "target_digest": "879c4b9afed46dea201cd8440ade0436654ecb5b1a494f598eea20d32998a309"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Gábor N. Sárközy"
+        ],
+        "locator": "Printed page 2, Section 1.2, Theorem 1 and the paragraph immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Erdős initiated the question about cycles in coprime graphs. Paul Erdős and Gábor N. Sárközy proved a uniform odd-cycle guarantee with a positive constant and posed the one-sixth endpoint in their 1997 paper, with a construction showing that larger constants fail. Donald Della Pietra proved the endpoint for all sufficiently large n in Theorem 1.1 of his July 2026 preprint.",
+        "revision": "06859d726e07fcf5a859bbd16b558565b7921bec",
+        "sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce"
+      },
+      "state": "ready",
+      "target_digest": "879c4b9afed46dea201cd8440ade0436654ecb5b1a494f598eea20d32998a309"
     }
   }
 }

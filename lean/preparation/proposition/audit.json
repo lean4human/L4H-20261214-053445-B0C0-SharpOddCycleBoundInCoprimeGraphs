@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = n₀ 也受保证。有限多个例外可以通过提高正起点排除，因此在单个小规模发现反例无法决定本题。",
+      "clause": "uniform-cutoff",
+      "conclusion": "存在同一起点使圈保证对全部合格输入成立。否证要求每个正起点后仍可找到失败的 n、A 和 ℓ。",
+      "definitions": "充分大指存在一个起点，超过起点后每个自然数都在范围内。原文起点若未要求为正整数，可以取上整后与一的较大值。",
+      "dependencies": "印本第 2 页定理 1 的 n ≥ n₀ 约束由紧接的候选常数问题继承，英文和中文同样使用存在统一起点。",
+      "hypotheses": "条件 1 ≤ n₀ 与 n₀ ≤ n 一起提供题面要求的 n 为正整数，后续条件分别限制 A 的域和严格门槛。",
+      "nonvacuity": "对任意候选起点可选更大的六的倍数并取全集，此时大小严格超过门槛而且至少有三角形长度需要检查。",
+      "quantifiers": "先存在同一个正整数 n₀，再对所有 n ≥ n₀、所有合格 A 和全部合格 ℓ 给出圈。起点在 A 和 ℓ 之前选取。",
+      "scope_and_credit": "1997 年原问采用充分大量词。目录 E883 和固定 Formal Conjectures 第一问采用全 n，后者的肯定答案可推出这个充分大目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若把原文的 ⊂ 读作真包含，额外的全集由 1 至 2ℓ+1 直接构成所需圈。相邻整数互素，末点与一互素，且 2ℓ+1 ≤ 6ℓ ≤ n。",
+      "clause": "vertex-domain",
+      "conclusion": "圈的每个顶点都必须由映射落在该次量化的 A 中，因此也在一至 n 之内，给出 G(A) 中的圈而非更大图中的圈。",
+      "definitions": "Finset ℕ 表示无重数的自然数有限集合，Finset.Icc 1 n 收录两端在内的一至 n，图的顶点是 A 中的数。",
+      "dependencies": "印本第 1 页 §1.1 的正整数域与诱导图定义，以及定理 1 的 A 子集条件，对应 Mathlib 的闭区间与有限集合。",
+      "hypotheses": "A ⊆ Finset.Icc 1 n 强制每个顶点介于 1 与 n 且允许全集，严格基数条件另在后一个蕴含中检查。",
+      "nonvacuity": "每个 n = 6m 且 m ≥ 1 都允许全集及大小为 4m+1 的真子集，因为 4m+1 < 6m。",
+      "quantifiers": "n 固定后再对所有有限集合 A 量化，随后才检查该 A 的子集条件并针对每个 ℓ 取圈见证。",
+      "scope_and_credit": "取闭区间子集直接忠实于双语题面的包含写法。全集的直接构造说明这个约定也保留印本端点问题的真假。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 6m 时门槛为 4m，4m+1 已满足，4m 恰好排除。n 不整除六时保留各自的取整项。",
+      "clause": "strict-cardinality",
+      "conclusion": "门槛成立时要求 G(A) 含每种指定长度的简单圈。互换右边与左边的书写顺序后，Lean 的小于与双语的大于表达同一严格关系。",
+      "definitions": "f(n,2) 计数不超过 n 且能被二或三整除的正整数。倍数的交集是六的倍数，由容斥减去一次交集计数。",
+      "dependencies": "原论文印本第 2 页显示三个取整项及加一为最低合格基数。Lean 用 Mathlib 自然数除法和 Finset.card 表达该整数条件。",
+      "hypotheses": "A.card 严格大于三个取整项的组合。n / 6 ≤ n / 3，故自然数减法不会截断题面的门槛。",
+      "nonvacuity": "对 n = 6m 且 m ≥ 1，全部 3m 个偶数加最小的 m+1 个奇数满足门槛。这也是原文检验常数上界的输入族。",
+      "quantifiers": "严格大小门槛对每个 n、A 先检查一次，通过门槛后便要求这个 A 满足所有指定的奇数长度。",
+      "scope_and_credit": "门槛是原定理 1 的条件，也是 Della Pietra 定理 1.1 的式 (1)。解答沿用相同严格不等式并覆盖所有余数类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ = 0 被排除，ℓ = 1 给三角形。当 n = 6m 时 ℓ = m 纳入，ℓ = m+1 超出。当 n < 6 时范围为空。",
+      "clause": "odd-length-range",
+      "conclusion": "每个合格的 ℓ 都对应一个长度为 2ℓ+1 的圈。固定目录写的奇数长度上界 n/3+1 代入 k 后给出相同长度范围。",
+      "definitions": "ℓ 是半长参数。k = 2ℓ+1 将正 ℓ 与至少为三的奇数长度一一对应，所以循环的索引个数正是所问圈长。",
+      "dependencies": "印本定理 1 的正整数 ℓ ≤ cn 固定 c 为 1/6。预印本定理 1.1 使用等价的整数取整写法，Lean 则消去分母。",
+      "hypotheses": "对正整数 ℓ，实数不等式 ℓ ≤ n/6 等价于 6ℓ ≤ n，也等价于 ℓ ≤ ⌊n/6⌋，同样包含等号。",
+      "nonvacuity": "对于任意大的六的倍数 n，合格 ℓ 从一延伸至 n/6，严格门槛也有可行的 A，因而端点要求可实际检验。",
+      "quantifiers": "给定 n 和合格的 A，对每一个合格的 ℓ 独立取见证。不存在仅需给出一个指定长度，或所有长度共用同一个圈的要求。",
+      "scope_and_credit": "原论文的构造令奇圈的偶顶点少于奇顶点，把长度限制在 2m+1。任意 c > 1/6 在任意大的六倍数处终将要求 ℓ = m+1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三角形时有三个不同索引，单射排除顶点重复。较长圈即使含弦也仍有完整的循环相邻边。",
+      "clause": "simple-cycle-vertices",
+      "conclusion": "合法圈的编号给出这样的映射。反过来单射映射配合循环相邻互素条件，构成原文的 C₂ℓ₊₁ 子图。",
+      "definitions": "单射给出两两不同的顶点，Fin 的基数给出恰好 2ℓ+1 个位置。顶点可按圈的任意起点顺次编号。",
+      "dependencies": "印本第 1 页 §1.1 给出 C_k 及子图记号。Lean 以 Mathlib 的 Fin 和 Function.Injective 表达圈顶点的编号和互异性。",
+      "hypotheses": "索引长度至少为三。落点属于 A 从而满足正整数顶点域，图中有无额外弦边不影响这条圈的存在。",
+      "nonvacuity": "在合格全集里用有序的 1 至 2ℓ+1 给出具体单射见证。因为 2ℓ+1 ≤ n，所有映射值都在允许的顶点域。",
+      "quantifiers": "对每个合格长度先存在一个从 Fin (2ℓ+1) 到自然数的映射，再逐个索引要求其像属于 A，并对映射全域要求单射。",
+      "scope_and_credit": "原问是含简单圈子图。完全三部子图还要求不同部间的全部边，E883 第二问的固定 ℓ 量词也与本条范围不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三角形时检查三对边。对于所有长度至少为三的索引类型，取模加一都不会将同一索引当成自己的后继。",
+      "clause": "coprime-cycle-edges",
+      "conclusion": "最后一个索引的后继为零，故逐边条件含首尾边。给定原文的简单圈也可以用循环编号满足全部互素条件。",
+      "definitions": "Fin 上的 i + 1 按 2ℓ+1 取模。Nat.Coprime 等价于最大公因数为一，单射与长度下界保证相邻索引的值不同。",
+      "dependencies": "依赖印本第 1 页所给边定义、Mathlib 的 Nat.Coprime 和 Fin 模加法。外部固定定义 cyclicSucc 用相同的模表达后继。",
+      "hypotheses": "本子句与单射和全部落点属于 A 同时成立。它要求每一对循环相邻顶点互素，并可容许其他顶点对也互素。",
+      "nonvacuity": "例如 n = 6、A 为全集且 ℓ = 1 时，可用 1、2、3 见证，两条相邻边和 3 到 1 的闭合边均互素。",
+      "quantifiers": "选择顶点映射后对全部循环索引 i 检查一条边，包含最后一个索引。每次检查都在同一圈见证内。",
+      "scope_and_credit": "Della Pietra 的 HasCoprimeCycle 要求相同的单射、成员和边条件。固定声明证明该目标的正向，本站证明回执仍待题仓核验。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e071b1640744d9aa08da6a1d577da6d8016e8dbd4d603a4bb4dadd3d114aad9a",
+  "repository": "lean4human/L4H-20261214-053445-B0C0-SharpOddCycleBoundInCoprimeGraphs",
+  "reviewer_operation": "site-review-F7MNAnZyOuX-MUYKZSAE4_1Ukxxyad5ouvQyA723SkQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "通读 1997 年期刊版相关定义与定理，印本第 1 页 §1.1 定义 G(A) 和 C_k，第 2 页 §1.2 定理 1 用统一起点证明某一正常数的奇圈保证。其下一段提出六分之一候选并给出大于六分之一的反例族。冻结 P 正好陈述六分之一可达。若 P 得证，原文上界与 P 合起来确定最优常数。若 ¬P 得证，任一正起点后都存在合格的 n、A 和 ℓ 缺少指定圈，因此排除端点可达性。上确界仍可能为六分之一。预印本定理 1.1 及固定 Lean 声明给出原问范围内的肯定解答。目录的全规模第一问和每个固定 ℓ 的三部图第二问各有其范围。",
+  "source_digest": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce",
+  "target_id": "proposition"
+}
