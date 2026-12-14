@@ -15,15 +15,15 @@
       "state": "preparing",
       "target_digest": "879c4b9afed46dea201cd8440ade0436654ecb5b1a494f598eea20d32998a309",
       "source": {
-        "revision": "9d94ced7cce6d3aa7502dcf5e00ce938c50f4dfd",
+        "revision": "06859d726e07fcf5a859bbd16b558565b7921bec",
         "path": "README.md",
-        "sha256": "44d7c6ba45def1d1ee48d43f97a4a21df2b0ea32d7e4ccd993e2f23acf7c2acb",
+        "sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce",
         "authors": [
           "Paul Erdős",
           "Gábor N. Sárközy"
         ],
         "locator": "Printed page 2, Section 1.2, Theorem 1 and the paragraph immediately following it.",
-        "prior_credit": "Erdős initiated the question about cycles in coprime graphs. The 1997 paper by Erdős and Sárközy proves a uniform odd-cycle guarantee with a positive constant and gives a construction bounding that constant from above."
+        "prior_credit": "Erdős initiated the question about cycles in coprime graphs. Paul Erdős and Gábor N. Sárközy proved a uniform odd-cycle guarantee with a positive constant and posed the one-sixth endpoint in their 1997 paper, with a construction showing that larger constants fail. Donald Della Pietra proved the endpoint for all sufficiently large n in Theorem 1.1 of his July 2026 preprint."
       },
       "reading": {
         "en": {
