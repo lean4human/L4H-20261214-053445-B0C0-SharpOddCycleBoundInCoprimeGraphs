@@ -30,9 +30,9 @@ Authors: Paul Erdős, Gábor N. Sárközy
 
 Location: Printed page 2, Section 1.2, Theorem 1 and the paragraph immediately following it.
 
-Erdős initiated the question about cycles in coprime graphs. The 1997 paper by Erdős and Sárközy proves a uniform odd-cycle guarantee with a positive constant and gives a construction bounding that constant from above.
+Erdős initiated the question about cycles in coprime graphs. Paul Erdős and Gábor N. Sárközy proved a uniform odd-cycle guarantee with a positive constant and posed the one-sixth endpoint in their 1997 paper, with a construction showing that larger constants fail. Donald Della Pietra proved the endpoint for all sufficiently large n in Theorem 1.1 of his July 2026 preprint.
 
-Previous manuscript commit: `b875c771b3b3edbdb23ea7e22846b9890aea0bea`
+Previous manuscript commit: `9d94ced7cce6d3aa7502dcf5e00ce938c50f4dfd`
 
 ## 中文题名
 
