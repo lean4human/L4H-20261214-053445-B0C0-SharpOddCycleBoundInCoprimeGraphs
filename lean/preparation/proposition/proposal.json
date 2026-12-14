@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer cutoff $n_0$ such that, for every integer $n\\ge n_0$ and every set $A$ satisfying the assumptions below",
+      "id": "uniform-cutoff",
+      "lean_fragment": "∃ n₀ : ℕ, 1 ≤ n₀ ∧\n  ∀ n : ℕ, n₀ ≤ n →\n    ∀ A : Finset ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n$ 为正整数，$A\\subseteq\\{1,\\ldots,n\\}$。",
+      "id": "vertex-domain",
+      "lean_fragment": "∀ A : Finset ℕ, A ⊆ Finset.Icc 1 n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|A|>\\left\\lfloor\\frac n2\\right\\rfloor+\\left\\lfloor\\frac n3\\right\\rfloor-\\left\\lfloor\\frac n6\\right\\rfloor.\n$$",
+      "id": "strict-cardinality",
+      "lean_fragment": "n / 2 + n / 3 - n / 6 < A.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个满足 $\\ell\\le n/6$ 的正整数 $\\ell$ 都含有一个由 $2\\ell+1$ 个顶点组成的简单圈",
+      "id": "odd-length-range",
+      "lean_fragment": "∀ ℓ : ℕ, 1 ≤ ℓ → 6 * ℓ ≤ n →\n          ∃ vertices : Fin (2 * ℓ + 1) → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A simple cycle uses distinct vertices",
+      "id": "simple-cycle-vertices",
+      "lean_fragment": "∃ vertices : Fin (2 * ℓ + 1) → ℕ,\n            Function.Injective vertices ∧\n              (∀ i, vertices i ∈ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个不同的顶点 $a,b$ 在且仅在 $\\gcd(a,b)=1$ 时相邻。简单圈上的顶点两两不同，相邻的两项之间及首尾之间都有边。",
+      "id": "coprime-cycle-edges",
+      "lean_fragment": "(∀ i, Nat.Coprime (vertices i) (vertices (i + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06859d726e07fcf5a859bbd16b558565b7921bec",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes one cutoff for all sufficiently large sizes, all eligible sets, and every required odd length. It specifies a simple cycle through distinct vertices and coprime edges, including the closing edge.",
+      "credit": "Paul Erdős and Gábor N. Sárközy posed the endpoint in 1997 and gave the construction bounding the constant from above. Donald Della Pietra gave a positive answer for all sufficiently large sizes in Theorem 1.1 of his July 2026 preprint.",
+      "motivation": "Erdős and Sárközy found that exceeding the number of multiples of two or three forces a whole range of odd cycles. They asked whether the range reaches their sharp candidate at one sixth for the half-length parameter.",
+      "statement": "Does there exist a positive integer cutoff $n_0$ such that, for every integer $n\\ge n_0$ and every set $A$ satisfying the assumptions below, the coprime graph $G(A)$ contains a simple cycle with $2\\ell+1$ vertices for each positive integer $\\ell$ with $\\ell\\le n/6$?",
+      "title": "Erdős–Sárközy question on the sharp odd-cycle guarantee in coprime graphs"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确了适用于全部合格整数集和全部所求长度的统一起点，并用互异顶点、逐边互素及首尾闭合条件刻画简单圈。",
+      "credit": "保罗·埃尔德什和加博尔·N·萨尔科齐于 1997 年提出端点问题并给出上界构造。唐纳德·德拉彼得拉在 2026 年 7 月的预印本定理 1.1 给出充分大范围内的肯定解答。",
+      "motivation": "超过二或三的倍数总数后，整数集的互素图必定出现一段奇圈长度。埃尔德什和萨尔科齐问，这段长度能否达到他们给出的六分之一端点。",
+      "statement": "是否存在正整数 $n_0$，使得对每个整数 $n\\ge n_0$ 和每个满足下列假设的集合 $A$，互素图 $G(A)$ 对每个满足 $\\ell\\le n/6$ 的正整数 $\\ell$ 都含有一个由 $2\\ell+1$ 个顶点组成的简单圈？",
+      "title": "埃尔德什与萨尔科齐的互素图奇圈最佳长度保证问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-053445-B0C0-SharpOddCycleBoundInCoprimeGraphs",
+  "review_scope": {
+    "boundary_cases": "n 恰到起点和 6ℓ = n 时仍适用。ℓ = 1 要求三角形，n < 6 时没有合格长度。大小等于门槛的集合不触发结论。",
+    "correspondence": {
+      "conclusion": "对每个满足 1 ≤ ℓ 且 6ℓ ≤ n 的自然数 ℓ，可以选出一个有 2ℓ+1 个顶点的简单圈。见证可随 n、A 和 ℓ 改变。",
+      "correspondence": "自然数除法给出三个向下取整项，乘六把实数上界等价改写为自然数不等式。Fin 上的加一按圈长取模，单射保证循环上每个顶点互异。",
+      "definitions": "印本第 1 页 §1.1 把 G(A) 定义为由 A 诱导的互素图，把 C_k 定义为 k 个顶点的圈。冻结目标用来自 A 的 k 个互异顶点和相邻位置的互素条件表达其子图存在性。",
+      "hypotheses": "一个正整数起点在所有量词之前。每个达到起点的自然数 n、每个包含在一至 n 的有限集合 A 都受条件约束，且 A 的大小严格超过二或三的倍数总数。",
+      "reviewer": "site-review-F7MNAnZyOuX-MUYKZSAE4_1Ukxxyad5ouvQyA723SkQ",
+      "scope": "证明 P 回答端点可达，结合原文构造得最优常数为六分之一。证明 ¬P 表示无统一起点，端点不能达到，仍容许相同的上确界。E883 目录的全规模版本和完全三部图问题另有量词。",
+      "source_statement": "1997 年期刊版印本第 2 页 §1.2 定理 1 证明某个正的常数有效，后接原句 “It would be interesting to determine here the best possible value of the constant c. Perhaps it is c = 1/6.” 本题固定作者提出的六分之一可达性。"
+    },
+    "dependencies": "原文印本第 1–2 页提供互素图、圈、门槛和端点问题。Lean 目标导入 Mathlib 使用自然数运算、Finset、Fin 与 Nat.Coprime。预印本及其 Lean 声明提供独立的既有解答出处。",
+    "domains": "正整数 n 与 ℓ 在 Lean 中用自然数和下界刻画。Finset 没有重数，闭区间 Icc 1 n 与题面中的正整数集合一致。",
+    "nonvacuity": "n = 6m 且 m ≥ 1 时，全集有 6m 个元素并超过门槛 4m，合格 ℓ 包含 1 至 m。存在任意大的此类 n，且任一 ℓ 都有合法顶点类型。",
+    "preparer": "site-publication-06859d726e07fcf5a859bbd16b558565b7921bec",
+    "reviewer": "site-review-F7MNAnZyOuX-MUYKZSAE4_1Ukxxyad5ouvQyA723SkQ",
+    "source_sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce",
+    "target_digest": "879c4b9afed46dea201cd8440ade0436654ecb5b1a494f598eea20d32998a309"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Gábor N. Sárközy"
+    ],
+    "locator": "Printed page 2, Section 1.2, Theorem 1 and the paragraph immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Erdős initiated the question about cycles in coprime graphs. Paul Erdős and Gábor N. Sárközy proved a uniform odd-cycle guarantee with a positive constant and posed the one-sixth endpoint in their 1997 paper, with a construction showing that larger constants fail. Donald Della Pietra proved the endpoint for all sufficiently large n in Theorem 1.1 of his July 2026 preprint.",
+    "revision": "06859d726e07fcf5a859bbd16b558565b7921bec",
+    "sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce"
+  },
+  "source_digest": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce",
+  "sources": {
+    "README.md": {
+      "sha256": "40113142b2948714641d25ea4f361167ad13eadea4f68154b676daba38f9f5ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ n₀ : ℕ, 1 ≤ n₀ ∧\n  ∀ n : ℕ, n₀ ≤ n →\n    ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 n →\n      n / 2 + n / 3 - n / 6 < A.card →\n        ∀ ℓ : ℕ, 1 ≤ ℓ → 6 * ℓ ≤ n →\n          ∃ vertices : Fin (2 * ℓ + 1) → ℕ,\n            Function.Injective vertices ∧\n              (∀ i, vertices i ∈ A) ∧\n              (∀ i, Nat.Coprime (vertices i) (vertices (i + 1)))\n)\n",
+    "state": "preparing",
+    "target_digest": "879c4b9afed46dea201cd8440ade0436654ecb5b1a494f598eea20d32998a309"
+  },
+  "target_id": "proposition"
+}
