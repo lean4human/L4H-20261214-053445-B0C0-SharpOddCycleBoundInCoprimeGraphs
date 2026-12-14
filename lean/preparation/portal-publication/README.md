@@ -23,3 +23,33 @@ The portal freezes the statement below and registers the exact [Lean target](../
     |A|>\left\lfloor\frac n2\right\rfloor+\left\lfloor\frac n3\right\rfloor-\left\lfloor\frac n6\right\rfloor.
     $$
     The graph $G(A)$ has vertex set $A$. Two distinct vertices $a,b$ are adjacent exactly when $\gcd(a,b)=1$. A simple cycle uses distinct vertices, with each consecutive pair and the last and first vertices adjacent.
+
+## Source attribution
+
+Authors: Paul Erdős, Gábor N. Sárközy
+
+Location: Printed page 2, Section 1.2, Theorem 1 and the paragraph immediately following it.
+
+Erdős initiated the question about cycles in coprime graphs. The 1997 paper by Erdős and Sárközy proves a uniform odd-cycle guarantee with a positive constant and gives a construction bounding that constant from above.
+
+Previous manuscript commit: `b875c771b3b3edbdb23ea7e22846b9890aea0bea`
+
+## 中文题名
+
+埃尔德什与萨尔科齐的互素图奇圈最佳长度保证问题
+
+## 中文题面
+
+是否存在正整数 $n_0$，使得对每个整数 $n\ge n_0$ 和每个满足下列假设的集合 $A$，互素图 $G(A)$ 对每个满足 $\ell\le n/6$ 的正整数 $\ell$ 都含有一个由 $2\ell+1$ 个顶点组成的简单圈？
+
+## 中文假设
+
+设 $n$ 为正整数，$A\subseteq\{1,\ldots,n\}$。假设
+$$
+|A|>\left\lfloor\frac n2\right\rfloor+\left\lfloor\frac n3\right\rfloor-\left\lfloor\frac n6\right\rfloor.
+$$
+互素图 $G(A)$ 的顶点集为 $A$。两个不同的顶点 $a,b$ 在且仅在 $\gcd(a,b)=1$ 时相邻。简单圈上的顶点两两不同，相邻的两项之间及首尾之间都有边。
+
+## 中文来源说明
+
+保罗·埃尔德什与加博尔·N·萨尔科齐，《整数互素图中的圈》，Electronic Journal of Combinatorics 4(2)，R8，1997 年。印本第 2 页，第 1.2 节，定理 1 后紧接的提问。
